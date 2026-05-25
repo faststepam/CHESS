@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.DS_Store
+coverage
+client/node_modules
+server/node_modulesmobile/node_modules
+mobile/.expo
+mobile/dist

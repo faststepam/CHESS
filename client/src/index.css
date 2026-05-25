@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: #f5f0e6;
+  --bg-0: #05070d;
+  --bg-1: #0a1018;
+  --bg-2: #101722;
+  --panel: rgba(10, 15, 24, 0.74);
+  --panel-strong: rgba(7, 11, 18, 0.86);
+  --line: rgba(222, 190, 116, 0.14);
+  --line-strong: rgba(222, 190, 116, 0.3);
+  --gold: #deb46a;
+  --gold-soft: #f2d398;
+  --ember: #c96b2c;
+  --mist: #ccd5e1;
+  --success: #39c38a;
+  --danger: #ff7a7a;
+  background:
+    radial-gradient(circle at top, rgba(201, 107, 44, 0.22), transparent 28%),
+    radial-gradient(circle at 18% 20%, rgba(222, 180, 106, 0.12), transparent 22%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, #06090f 100%);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #f5f0e6;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%) -18px 0 / 36px 36px,
+    linear-gradient(225deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%) -18px 0 / 36px 36px,
+    linear-gradient(315deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%) 0 0 / 36px 36px,
+    linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%) 0 0 / 36px 36px,
+    linear-gradient(180deg, #05070d, #0b121c 45%, #070a10 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 520'%3E%3Ctext x='56' y='138' font-size='124' fill='rgba(242,211,152,0.2)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239812%3B%3C/text%3E%3Ctext x='256' y='252' font-size='108' fill='rgba(201,107,44,0.18)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239813%3B%3C/text%3E%3Ctext x='482' y='122' font-size='96' fill='rgba(120,154,212,0.17)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239817%3B%3C/text%3E%3Ctext x='560' y='342' font-size='126' fill='rgba(242,211,152,0.16)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239814%3B%3C/text%3E%3Ctext x='130' y='430' font-size='96' fill='rgba(204,213,225,0.14)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239816%3B%3C/text%3E%3Ctext x='368' y='452' font-size='84' fill='rgba(144,192,210,0.12)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239815%3B%3C/text%3E%3C/svg%3E") center / 34rem 23rem repeat,
+    radial-gradient(circle at 50% 0%, rgba(222, 180, 106, 0.14), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(89, 111, 151, 0.16), transparent 28%);
+  opacity: 1;
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 460'%3E%3Ctext x='84' y='128' font-size='88' fill='rgba(242,211,152,0.11)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239814%3B%3C/text%3E%3Ctext x='304' y='96' font-size='72' fill='rgba(204,213,225,0.11)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239815%3B%3C/text%3E%3Ctext x='540' y='176' font-size='80' fill='rgba(199,122,77,0.11)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239816%3B%3C/text%3E%3Ctext x='180' y='338' font-size='76' fill='rgba(130,164,214,0.1)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239817%3B%3C/text%3E%3Ctext x='604' y='356' font-size='92' fill='rgba(242,211,152,0.1)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239813%3B%3C/text%3E%3C/svg%3E"),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-position: center, 0 0, 0 0;
+  background-size: 28rem 17rem, 72px 72px, 72px 72px;
+  background-repeat: repeat, repeat, repeat;
+  mask-image: radial-gradient(circle at center, black 34%, transparent 90%);
+  opacity: 0.94;
+  z-index: -1;
+}
+
+a,
+button,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(222, 180, 106, 0.26);
+  color: #fff7e2;
+}
+
+@layer components {
+  .page-shell {
+    @apply relative min-h-screen overflow-hidden px-4 py-8 sm:px-6 lg:px-8;
+  }
+
+  .page-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at top left, rgba(222, 180, 106, 0.12), transparent 26%),
+      radial-gradient(circle at bottom right, rgba(69, 91, 137, 0.16), transparent 30%);
+    opacity: 0.95;
+  }
+
+  .page-shell::after {
+    content: '♛ ♞ ♕ ♝';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', serif;
+    font-size: clamp(4.25rem, 8vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: 4.5rem;
+    color: rgba(242, 211, 152, 0.1);
+    text-shadow:
+      -28rem -12rem 0 rgba(242, 211, 152, 0.09),
+      -8rem 14rem 0 rgba(120, 154, 212, 0.08),
+      16rem -10rem 0 rgba(201, 107, 44, 0.08),
+      30rem 12rem 0 rgba(204, 213, 225, 0.08);
+    z-index: 0;
+  }
+
+  .page-shell-game::before {
+    opacity: 0.45;
+  }
+
+  .page-shell-game::after {
+    opacity: 0;
+    content: '';
+  }
+
+  .auth-shell-ornaments {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 360'%3E%3Ctext x='40' y='92' font-size='74' fill='rgba(242,211,152,0.12)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239813%3B%3C/text%3E%3Ctext x='250' y='154' font-size='64' fill='rgba(201,107,44,0.11)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239817%3B%3C/text%3E%3Ctext x='430' y='80' font-size='58' fill='rgba(204,213,225,0.11)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239815%3B%3C/text%3E%3Ctext x='120' y='288' font-size='62' fill='rgba(130,164,214,0.1)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239814%3B%3C/text%3E%3Ctext x='366' y='274' font-size='76' fill='rgba(242,211,152,0.1)' font-family='Segoe UI Symbol, DejaVu Sans, serif'%3E%26%239816%3B%3C/text%3E%3C/svg%3E") center / 24rem 14rem repeat;
+  }
+
+  .auth-shell-ornaments::before,
+  .auth-shell-ornaments::after {
+    position: absolute;
+    line-height: 1;
+    font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', serif;
+    text-shadow: 0 0 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .auth-shell-ornaments::before {
+    content: '♕ ♘';
+    left: 3%;
+    top: 10%;
+    font-size: clamp(4.5rem, 9vw, 8rem);
+    letter-spacing: 0.8rem;
+    color: rgba(242, 211, 152, 0.16);
+    text-shadow:
+      0 0 24px rgba(0, 0, 0, 0.22),
+      10rem 10rem 0 rgba(201, 107, 44, 0.12),
+      22rem 2rem 0 rgba(120, 154, 212, 0.1);
+  }
+
+  .auth-shell-ornaments::after {
+    content: '♝ ♜';
+    right: 3%;
+    bottom: 10%;
+    font-size: clamp(4rem, 8vw, 7rem);
+    letter-spacing: 0.7rem;
+    color: rgba(214, 224, 238, 0.14);
+    text-shadow:
+      0 0 24px rgba(0, 0, 0, 0.22),
+      -9rem -9rem 0 rgba(130, 164, 214, 0.1),
+      -21rem -3rem 0 rgba(242, 211, 152, 0.1);
+  }
+
+  .premium-panel {
+    @apply rounded-[2rem] border backdrop-blur-xl;
+    background: linear-gradient(180deg, rgba(14, 19, 29, 0.88), rgba(7, 11, 18, 0.82));
+    border-color: var(--line);
+    box-shadow:
+      0 22px 60px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .premium-panel-soft {
+    @apply rounded-[1.75rem] border backdrop-blur-xl;
+    background: linear-gradient(180deg, rgba(14, 19, 29, 0.7), rgba(9, 13, 21, 0.66));
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .premium-heading {
+    color: #fff9ec;
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .premium-kicker {
+    @apply text-sm font-semibold uppercase tracking-[0.34em];
+    color: var(--gold);
+  }
+
+  .premium-button {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 font-semibold text-white transition duration-300;
+    background: linear-gradient(135deg, #d39a52, #ba622a);
+    box-shadow: 0 12px 30px rgba(201, 107, 44, 0.24);
+  }
+
+  .premium-button:hover {
+    transform: translateY(-1px) scale(1.01);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 36px rgba(201, 107, 44, 0.34);
+  }
+
+  .premium-button-secondary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 font-semibold transition duration-300;
+    color: #edf2f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .premium-button-secondary:hover {
+    transform: translateY(-1px);
+    border-color: rgba(222, 180, 106, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .premium-input {
+    @apply w-full rounded-2xl px-4 py-3 text-white outline-none transition duration-300;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(4, 8, 15, 0.82), rgba(10, 14, 21, 0.72));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    color-scheme: dark;
+  }
+
+  .premium-input:focus {
+    border-color: rgba(222, 180, 106, 0.55);
+    box-shadow: 0 0 0 4px rgba(222, 180, 106, 0.1);
+  }
+
+  .premium-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 3.5rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, rgba(242, 211, 152, 0.95) 50%),
+      linear-gradient(135deg, rgba(242, 211, 152, 0.95) 50%, transparent 50%),
+      linear-gradient(180deg, rgba(4, 8, 15, 0.82), rgba(10, 14, 21, 0.72));
+    background-position:
+      calc(100% - 1.45rem) calc(50% - 0.18rem),
+      calc(100% - 1rem) calc(50% - 0.18rem),
+      center;
+    background-size: 0.5rem 0.5rem, 0.5rem 0.5rem, 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .premium-select option {
+    color: #f8ecd7;
+    background: #0b1018;
+  }
+
+  .premium-select option:checked,
+  .premium-select option:hover {
+    color: #fff8eb;
+    background: linear-gradient(180deg, rgba(201, 107, 44, 0.5), rgba(222, 180, 106, 0.34));
+    box-shadow: inset 0 0 0 999px rgba(201, 107, 44, 0.28);
+  }
+
+  .choice-grid {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .choice-card {
+    @apply rounded-[1.4rem] border px-4 py-4 text-left transition duration-300;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  }
+
+  .choice-card:hover {
+    border-color: rgba(222, 180, 106, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .choice-card-active {
+    border-color: rgba(222, 180, 106, 0.42);
+    background: linear-gradient(180deg, rgba(222, 180, 106, 0.16), rgba(201, 107, 44, 0.08));
+    box-shadow: 0 12px 28px rgba(201, 107, 44, 0.14);
+  }
+
+  .pill-row {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .pill-button {
+    @apply rounded-full border px-4 py-2 text-sm font-semibold transition duration-300;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .pill-button:hover {
+    border-color: rgba(222, 180, 106, 0.24);
+    color: #fff7e2;
+  }
+
+  .pill-button-active {
+    border-color: rgba(222, 180, 106, 0.38);
+    color: #fff8ea;
+    background: linear-gradient(135deg, rgba(211, 154, 82, 0.24), rgba(186, 98, 42, 0.18));
+    box-shadow: 0 10px 26px rgba(201, 107, 44, 0.14);
+  }
+
+  .hover-lift {
+    @apply transition duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .metric-card {
+    @apply rounded-[1.5rem] border p-6 transition duration-300;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .metric-card:hover {
+    border-color: rgba(222, 180, 106, 0.24);
+    transform: translateY(-2px);
+  }
+
+  .scroll-premium::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .scroll-premium::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(222, 180, 106, 0.34), rgba(201, 107, 44, 0.34));
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .premium-panel,
+  .premium-panel-soft,
+  .metric-card,
+  .choice-card,
+  .choice-card-active,
+  .pill-button,
+  .pill-button-active {
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    box-shadow: none !important;
+  }
+
+  .premium-button,
+  .premium-button-secondary {
+    border: 2px solid rgba(255, 255, 255, 0.68);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
