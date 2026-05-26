@@ -354,17 +354,19 @@ export function GameScreen({ navigation, route }) {
         </View>
       </PremiumCard>
 
-      <PremiumCard soft>
-        <ChessBoard
-          canInteract={canMove}
-          content={content}
-          fen={fen}
-          lastMove={lastMove}
-          legalTargets={legalTargets}
-          onSquarePress={handleSquarePress}
-          orientation={table?.yourColor || 'w'}
-          selectedSquare={selectedSquare}
-        />
+      <PremiumCard soft style={styles.boardCard}>
+        <View style={styles.boardContainer}>
+          <ChessBoard
+            canInteract={canMove}
+            content={content}
+            fen={fen}
+            lastMove={lastMove}
+            legalTargets={legalTargets}
+            onSquarePress={handleSquarePress}
+            orientation={table?.yourColor || 'w'}
+            selectedSquare={selectedSquare}
+          />
+        </View>
         <View style={styles.captureGrid}>
           <CapturedPiecesRow label={t('game.yourCaptures')} pieces={table?.yourColor === 'w' ? captures.capturedByWhite : captures.capturedByBlack} />
           <CapturedPiecesRow label={t('game.capturedFromYou')} pieces={table?.yourColor === 'w' ? captures.capturedByBlack : captures.capturedByWhite} />
@@ -435,6 +437,46 @@ export function GameScreen({ navigation, route }) {
   );
 }
 
+const styles = StyleSheet.create({
+  metaRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    flexWrap: 'wrap',
+  },
+  boardCard: {
+    alignItems: 'center',
+  },
+  boardContainer: {
+    width: '100%',
+    maxWidth: 500,
+    alignItems: 'center',
+    marginBottom: spacing.lg,
+  },
+  captureGrid: {
+    gap: spacing.sm,
+    width: '100%',
+  },
+  sectionTitle: {
+    color: colors.text,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  movesList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  moveItem: {
+    color: colors.textSoft,
+    fontSize: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  actionRow: {
+    gap: spacing.sm,
+  },
   modalOverlay: {
     flex: 1,
     justifyContent: 'center',
@@ -493,35 +535,5 @@ export function GameScreen({ navigation, route }) {
   },
   modalActions: {
     marginTop: spacing.sm,
-  },
-const styles = StyleSheet.create({
-  metaRow: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    flexWrap: 'wrap',
-  },
-  captureGrid: {
-    gap: spacing.sm,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  movesList: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  moveItem: {
-    color: colors.textSoft,
-    fontSize: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-  },
-  actionRow: {
-    gap: spacing.sm,
   },
 });

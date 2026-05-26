@@ -147,18 +147,20 @@ export function BoardChallengeCard({ challenge, content, onSolved, solved = fals
     <PremiumCard style={styles.card}>
       <Text style={styles.title}>{content(challenge.title)}</Text>
       <BodyText>{content(challenge.description)}</BodyText>
-      <ChessBoard
-        ariaLabel={content(challenge.title)}
-        canInteract={!solved}
-        content={content}
-        fen={fen}
-        highlightSquares={challenge.highlightedSquares || []}
-        legalTargets={legalTargets}
-        onSquarePress={handleSquarePress}
-        orientation={challenge.orientation || 'w'}
-        selectedSquare={selectedSquare}
-        squareDescriptions={challenge.squareDescriptions || {}}
-      />
+      <View style={styles.boardContainer}>
+        <ChessBoard
+          ariaLabel={content(challenge.title)}
+          canInteract={!solved}
+          content={content}
+          fen={fen}
+          highlightSquares={challenge.highlightedSquares || []}
+          legalTargets={legalTargets}
+          onSquarePress={handleSquarePress}
+          orientation={challenge.orientation || 'w'}
+          selectedSquare={selectedSquare}
+          squareDescriptions={challenge.squareDescriptions || {}}
+        />
+      </View>
       <View style={styles.metaRow}>
         <Text style={styles.meta}>{content(challenge.objective)}</Text>
         <Text style={styles.meta}>{content('XP')} {challenge.xpReward || 0}</Text>
@@ -203,16 +205,24 @@ export function BoardChallengeCard({ challenge, content, onSolved, solved = fals
 const styles = StyleSheet.create({
   card: {
     gap: spacing.md,
+    alignItems: 'center',
+  },
+  boardContainer: {
+    width: '100%',
+    maxWidth: 500,
+    alignItems: 'center',
   },
   title: {
     color: colors.text,
     fontSize: 22,
     fontWeight: '800',
+    alignSelf: 'flex-start',
   },
   metaRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.sm,
+    alignSelf: 'flex-start',
   },
   meta: {
     color: colors.textMuted,
@@ -222,5 +232,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     flexWrap: 'wrap',
+    alignSelf: 'stretch',
   },
 });

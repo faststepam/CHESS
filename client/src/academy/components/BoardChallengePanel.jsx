@@ -228,20 +228,24 @@ export default function BoardChallengePanel({
       ) : null}
 
       <div className="space-y-4">
-        <ChessBoard
-          ariaLabel={content(config.title || 'Interactive training board')}
-          arrows={config.arrows || []}
-          canInteract={!solved}
-          fen={currentFen}
-          highlightSquares={config.highlightedSquares || []}
-          lastMove={lastMove}
-          legalTargets={legalTargets}
-          onSquareClick={handleSquareClick}
-          orientation={config.orientation || 'w'}
-          playerColor={config.orientation || 'w'}
-          selectedSquare={selectedSquare}
-          squareDescriptions={config.squareDescriptions || {}}
-        />
+        <div className="flex justify-center">
+          <div className="w-full max-w-[min(90vw,650px)]">
+            <ChessBoard
+              ariaLabel={content(config.title || 'Interactive training board')}
+              arrows={config.arrows || []}
+              canInteract={!solved}
+              fen={currentFen}
+              highlightSquares={config.highlightedSquares || []}
+              lastMove={lastMove}
+              legalTargets={legalTargets}
+              onSquareClick={handleSquareClick}
+              orientation={config.orientation || 'w'}
+              playerColor={config.orientation || 'w'}
+              selectedSquare={selectedSquare}
+              squareDescriptions={config.squareDescriptions || {}}
+            />
+          </div>
+        </div>
 
         {showSupportUi ? (
           <>

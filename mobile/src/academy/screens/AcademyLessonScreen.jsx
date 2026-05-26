@@ -100,6 +100,7 @@ export function AcademyLessonScreen({ navigation, route }) {
     const correctActions = totalInteractiveSteps;
     const totalActions = Math.max(totalInteractiveSteps, totalInteractiveSteps + hintsUsed);
     const timeSpentSeconds = Math.round((Date.now() - startedAt) / 1000);
+    const accuracy = totalActions > 0 ? Math.round((correctActions / totalActions) * 100) : 100;
     const score = lesson.xpReward + accuracy;
     const outcome = academy.recordLessonCompletion({
       lessonId: lesson.id,
@@ -120,6 +121,7 @@ export function AcademyLessonScreen({ navigation, route }) {
       timeSpentSeconds,
       xpAwarded: outcome.xpAwarded,
       firstCompletion: !academy.progress.completedLessons.includes(lesson.id),
+    });
    
     setLessonNotice({ tone: 'success', message: `${content('XP')} +${outcome.xpAwarded}` });
     playSuccess();
@@ -173,19 +175,21 @@ export function AcademyLessonScreen({ navigation, route }) {
         </PremiumCard>
       ) : null}
 
-      <PremiumCard soft>
+      <PremiumCard soft style={currentStep.type === 'info' ? styles.boardCard : null}>
         <Text style={styles.stepTitle}>{content(currentStep.title)}</Text>
         {currentStep.coach ? <NoticeBanner message={content(currentStep.coach)} tone="info" /> : null}
         {currentStep.body ? <BodyText>{content(currentStep.body)}</BodyText> : null}
         {currentStep.type === 'info' ? (
-          <ChessBoard
-            canInteract={false}
-            content={content}
-            fen={boardFen}
-            highlightSquares={currentStep.highlightedSquares || []}
-            orientation={currentStep.orientation || 'w'}
-            squareDescriptions={currentStep.squareDescriptions || {}}
-          />
+          <View style={styles.boardContainer}>
+            <ChessBoard
+              canInteract={false}
+              content={content}
+              fen={boardFen}
+              highlightSquares={currentStep.highlightedSquares || []}
+              orientation={currentStep.orientation || 'w'}
+              squareDescriptions={currentStep.squareDescriptions || {}}
+            />
+          </View>
         ) : null}
         {currentStep.type === 'board-task' ? (
           <BoardChallengeCard
@@ -225,6 +229,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.sm,
+  },
+  boardCard: {
+    alignItems: 'center',
+  },
+  boardContainer: {
+    width: '100%',
+    maxWidth: 500,
+    alignItems: 'center',
+    marginTop: spacing.md,
   },
   stepTitle: {
     color: colors.text,

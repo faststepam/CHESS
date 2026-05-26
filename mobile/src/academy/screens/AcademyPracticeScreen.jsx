@@ -156,18 +156,20 @@ export function AcademyPracticeScreen({ navigation }) {
         ) : null}
       </PremiumCard>
 
-      <PremiumCard soft>
-        <ChessBoard
-          ariaLabel={content('Bot practice board')}
-          canInteract={!botThinking && !chess.isGameOver() && chess.turn() === playerColor}
-          content={content}
-          fen={currentFen}
-          lastMove={lastMove}
-          legalTargets={legalTargets}
-          onSquarePress={handleSquarePress}
-          orientation={playerColor || 'w'}
-          selectedSquare={selectedSquare}
-        />
+      <PremiumCard soft style={styles.boardCard}>
+        <View style={styles.boardContainer}>
+          <ChessBoard
+            ariaLabel={content('Bot practice board')}
+            canInteract={!botThinking && !chess.isGameOver() && chess.turn() === playerColor}
+            content={content}
+            fen={currentFen}
+            lastMove={lastMove}
+            legalTargets={legalTargets}
+            onSquarePress={handleSquarePress}
+            orientation={playerColor || 'w'}
+            selectedSquare={selectedSquare}
+          />
+        </View>
         <View style={styles.boardMeta}>
           <CapturedPiecesRow label={t('game.yourCaptures')} pieces={playerColor === 'w' ? captures.capturedByWhite : captures.capturedByBlack} />
           <CapturedPiecesRow label={t('game.capturedFromYou')} pieces={playerColor === 'w' ? captures.capturedByBlack : captures.capturedByWhite} />
@@ -216,11 +218,21 @@ export function AcademyPracticeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  boardCard: {
+    alignItems: 'center',
+  },
+  boardContainer: {
+    width: '100%',
+    maxWidth: 500,
+    alignItems: 'center',
+    marginBottom: spacing.md,
+  },
   colorRow: {
     gap: spacing.sm,
   },
   boardMeta: {
     gap: spacing.sm,
+    width: '100%',
   },
   coachTitle: {
     color: colors.text,

@@ -377,10 +377,17 @@ export default function AcademyPracticePage() {
       subtitle={content('Play a full game against a training bot. Choose your color and start immediately.')}
       title={content('Bot Practice')}
     >
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        <section className="premium-panel p-4 sm:p-5">
+      <div className="grid gap-5 xl:grid-cols-[minmax(18rem,0.75fr)_minmax(0,2fr)_minmax(18rem,0.75fr)]">
+        <aside className="hidden xl:block space-y-4">
+          <section className="premium-panel p-5">
+            <p className="premium-kicker">{content('Game status')}</p>
+            <p className="mt-4 text-sm leading-7 text-slate-300">{statusMessage}</p>
+          </section>
+        </aside>
+
+        <section className="premium-panel p-4 sm:p-5 flex items-center justify-center">
           {playerColor ? (
-            <div className="mx-auto w-full max-w-xl">
+            <div className="w-full max-w-[min(90vw,680px)]">
               <ChessBoard
                 ariaLabel={content('Bot practice board')}
                 canInteract={!botThinking && !chess.isGameOver() && chess.turn() === playerColor}
@@ -416,6 +423,12 @@ export default function AcademyPracticePage() {
         </section>
 
         <aside className="space-y-4">
+          {/* Mobile status shown here on small screens */}
+          <section className="premium-panel p-5 xl:hidden">
+            <p className="premium-kicker">{content('Game status')}</p>
+            <p className="mt-4 text-sm leading-7 text-slate-300">{statusMessage}</p>
+          </section>
+
           <section className="premium-panel p-5">
             <p className="premium-kicker">{content('Choose your color')}</p>
             <div className="mt-4 grid gap-3">

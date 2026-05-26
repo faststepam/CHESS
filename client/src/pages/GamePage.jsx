@@ -598,54 +598,78 @@ export default function GamePage() {
           </div>
         </div>
 
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(22rem,0.85fr)]">
-          <section className="premium-panel self-start p-5 sm:p-6">
-            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_11rem] xl:items-start">
-              <div className="min-w-0">
-                <ChessBoard
-                  canInteract={yourTurn}
-                  fen={table?.game?.currentFen}
-                  lastMove={table?.game?.moveHistory?.[table?.game?.moveHistory.length - 1] ?? null}
-                  legalTargets={legalTargets}
-                  onSquareClick={updateSelection}
-                  orientation={boardOrientation}
-                  playerColor={table?.yourColor}
-                  selectedSquare={selectedSquare}
-                />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1 xl:w-[11rem]">
-                <CaptureTray
-                  align="left"
-                  label={t('game.capturedFromYou')}
-                  pieces={lostPieces}
-                />
-
-                <CaptureTray
-                  align="right"
-                  label={t('game.yourCaptures')}
-                  pieces={yourCaptures}
-                />
-              </div>
-            </div>
-          </section>
-
-          <aside className="space-y-6">
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(20rem,0.7fr)_minmax(0,2fr)_minmax(20rem,0.7fr)]">
+          <aside className="hidden xl:block space-y-6">
             <section className="premium-panel p-6">
               <p className="premium-kicker">{t('game.players')}</p>
               <div className="mt-5 grid gap-3">
                 <PlayerCard active={table?.game?.activeColor === 'w'} color={t('game.white')} name={table?.whitePlayer?.username} timeLabel={whiteClock} />
                 <PlayerCard active={table?.game?.activeColor === 'b'} color={t('game.black')} name={table?.blackPlayer?.username || t('common.waiting')} timeLabel={blackClock} />
               </div>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <InfoCard label={t('game.turn')} value={yourTurn ? t('game.yourMove') : table?.status === 'finished' ? t('game.gameOver') : table?.game?.activeColor === 'w' ? t('game.whiteToMove') : t('game.blackToMove')} />
-                <InfoCard label={t('game.clock')} value={table?.game?.clock ? formatClock(table.game.clock.timeControlMs) : '--:--'} />
+            </section>
+
+            <section className="premium-panel p-5">
+              <CaptureTray
+                align="left"
+                label={t('game.capturedFromYou')}
+                pieces={lostPieces}
+              />
+            </section>
+          </aside>
+
+          <section className="premium-panel self-start p-5 sm:p-6 flex items-center justify-center">
+            <div className="w-full max-w-[min(90vw,700px)]">
+              <ChessBoard
+                canInteract={yourTurn}
+                fen={table?.game?.currentFen}
+                lastMove={table?.game?.moveHistory?.[table?.game?.moveHistory.length - 1] ?? null}
+                legalTargets={legalTargets}
+                onSquareClick={updateSelection}
+                orientation={boardOrientation}
+                playerColor={table?.yourColor}
+                selectedSquare={selectedSquare}
+              />
+            </div>
+
+            {/* Mobile captures - shown below board on small screens */}
+            <div className="grid gap-4 grid-cols-2 mt-6 xl:hidden">
+              <CaptureTray
+                align="left"
+                label={t('game.capturedFromYou')}
+                pieces={lostPieces}
+              />
+
+              <CaptureTray
+                align="right"
+                label={t('game.yourCaptures')}
+                pieces={yourCaptures}
+              />
+            </div>
+          </section>
+
+          <aside className="space-y-6">
+            {/* Mobile players section */}
+            <section className="premium-panel p-6 xl:hidden">
+              <p className="premium-kicker">{t('game.players')}</p>
+              <div className="mt-5 grid gap-3">
+                <PlayerCard active={table?.game?.activeColor === 'w'} color={t('game.white')} name={table?.whitePlayer?.username} timeLabel={whiteClock} />
+                <PlayerCard active={table?.game?.activeColor === 'b'} color={t('game.black')} name={table?.blackPlayer?.username || t('common.waiting')} timeLabel={blackClock} />
               </div>
+            </section>
+
+            <section className="premium-panel p-5 hidden xl:block">
+              <CaptureTray
+                align="right"
+                label={t('game.yourCaptures')}
+                pieces={yourCaptures}
+              />
             </section>
 
             <section className="premium-panel p-6">
               <p className="premium-kicker">{t('game.gameState')}</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <InfoCard label={t('game.turn')} value={yourTurn ? t('game.yourMove') : table?.status === 'finished' ? t('game.gameOver') : table?.game?.activeColor === 'w' ? t('game.whiteToMove') : t('game.blackToMove')} />
+                <InfoCard label={t('game.clock')} value={table?.game?.clock ? formatClock(table.game.clock.timeControlMs) : '--:--'} />
                 <InfoCard label={t('game.check')} value={table?.game?.isCheck ? t('common.yes') : t('common.no')} />
                 <InfoCard label={t('dashboard.result')} value={table?.game?.result ? getResultLabel(table.game.result.type) : t('game.inProgress')} />
                 <InfoCard label={t('common.winner')} value={table?.game?.result ? winnerName : t('game.toBeDecided')} />
